@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d080d" />
+  <title>Happy New Year 2027 — A Keepsake For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain & candlelight atmosphere -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-candle-glow"></div>
+    <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+    <div class="ambient-vignette"></div>
+    <div class="ambient-grain"></div>
+  </div>
+  <canvas id="sparkCanvas" class="spark-canvas" aria-hidden="true"></canvas>
+
+  <!-- Quiet utility bar (top-right, hidden in exported gift mode) -->
+  <header class="utility-bar" id="utilityBar">
+    <button class="utility-btn" id="replayBtn" type="button" title="Replay opening" aria-label="Replay opening">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay</span>
+    </button>
+    <button class="utility-btn" id="openEditorBtn" type="button" title="Personalize this gift" aria-label="Personalize this gift">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </svg>
+      <span>Personalize</span>
+    </button>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- Physical brass & mahogany letterbox slot (visible on Cover & Intro) -->
+    <div class="letter-slot-wrap" id="letterSlotWrap" aria-hidden="true">
+      <div class="letter-slot">
+        <div class="letter-slot-bevel"></div>
+        <div class="letter-slot-opening"></div>
+      </div>
+    </div>
+
+    <!-- Keepsake Paper Container -->
+    <div class="card-viewport" id="cardViewport">
+      <div class="card-depth-stage" id="cardDepthStage">
+        <div class="paper-stack-back stack-2" aria-hidden="true"></div>
+        <div class="paper-stack-back stack-1" aria-hidden="true"></div>
+        <div class="card-shadow-wrap" id="cardShadowWrap">
+          <article class="keepsake-card" id="keepsakeCard" aria-live="polite">
+            <!-- Subtle cotton paper grain, light sheen & archival inner hairline frame -->
+            <div class="paper-texture" aria-hidden="true"></div>
+            <div class="paper-sheen" aria-hidden="true"></div>
+          <div class="paper-inner-border" aria-hidden="true">
+            <span class="corner-mark tl"></span>
+            <span class="corner-mark tr"></span>
+            <span class="corner-mark bl"></span>
+            <span class="corner-mark br"></span>
+          </div>
+
+          <!-- ==================== SCENE 1: COVER ==================== -->
+          <section class="scene scene-cover is-active" data-scene="cover" aria-label="Happy New Year Cover">
+            <div class="cover-edition">EDITION · MMXXVII</div>
+
+            <div class="cover-emblem">
+              <!-- Ornate hand-inked calligraphic SVG composition -->
+              <svg class="calligraphy-svg" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Happy New Year">
+                <!-- Delicate top starburst -->
+                <g class="starburst" stroke="currentColor" stroke-linecap="round">
+                  <path d="M180 14 L183.5 26.5 L196 30 L183.5 33.5 L180 46 L176.5 33.5 L164 30 L176.5 26.5 Z" fill="currentColor" stroke="none" class="star-core" />
+                  <line x1="180" y1="2" x2="180" y2="8" stroke-width="1.6" />
+                  <line x1="154" y1="16" x2="160" y2="20" stroke-width="1.4" />
+                  <line x1="206" y1="16" x2="200" y2="20" stroke-width="1.4" />
+                  <line x1="145" y1="32" x2="154" y2="31" stroke-width="1.3" />
+                  <line x1="215" y1="32" x2="206" y2="31" stroke-width="1.3" />
+                </g>
+
+                <!-- Left & right side accent rays -->
+                <g class="side-rays" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.72">
+                  <line x1="40" y1="148" x2="58" y2="154" />
+                  <line x1="34" y1="165" x2="55" y2="164" />
+                  <line x1="42" y1="180" x2="58" y2="173" />
+                  <line x1="320" y1="148" x2="302" y2="154" />
+                  <line x1="326" y1="165" x2="305" y2="164" />
+                  <line x1="318" y1="180" x2="302" y2="173" />
+                </g>
+
+                <!-- Ornamental calligraphic swirl beneath -->
+                <path class="flourish-path" d="M88 242 C122 260, 160 226, 180 242 C200 258, 238 226, 272 242 C248 256, 212 254, 180 242 C148 230, 112 256, 88 242 Z" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="180" cy="242" r="2.2" fill="currentColor" class="flourish-dot" />
+              </svg>
+
+              <div class="cover-script-stack">
+                <span class="script-line line-1">Happy</span>
+                <span class="script-line line-2">New</span>
+                <span class="script-line line-3">Year</span>
+              </div>
+            </div>
+
+            <p class="cover-year-caption">2 0 2 7</p>
+
+            <div class="cover-action">
+              <button class="wax-seal-btn" data-goto="intro" type="button" aria-label="Open keepsake">
+                <span class="wax-seal-ring"></span>
+                <svg class="seal-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4l2.75 5.95 6.5.8-4.8 4.45 1.25 6.45L12 16.9l-5.7 3.15 1.25-6.45-4.8-4.45 6.5-.8L12 2.4z" />
+                </svg>
+              </button>
+              <span class="seal-hint">Tap the seal to open</span>
+            </div>
+          </section>
+
+          <!-- ==================== SCENE 2: INTRO NOTE ==================== -->
+          <section class="scene scene-intro" data-scene="intro" aria-label="Introduction Note">
+            <div class="intro-header">
+              <p class="eyebrow">A NOTE BEFORE YOU BEGIN</p>
+              <h1 class="script-heading" id="introTitle">Happy New Year,<br />My Love</h1>
+              <div class="ornament-rule" aria-hidden="true">
+                <span></span><i>✦</i><span></span>
+              </div>
+            </div>
+
+            <div class="intro-body" id="introTypewriter" title="Tap to reveal full note"></div>
+
+            <div class="scene-footer-inline">
+              <button class="wax-seal-btn" data-goto="hub" type="button" aria-label="Continue to your gifts">
+                <span class="wax-seal-ring"></span>
+                <svg class="seal-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4l2.75 5.95 6.5.8-4.8 4.45 1.25 6.45L12 16.9l-5.7 3.15 1.25-6.45-4.8-4.45 6.5-.8L12 2.4z" />
+                </svg>
+              </button>
+              <span class="seal-hint">Unwrap your 2027 gifts</span>
+            </div>
+          </section>
+
+          <!-- ==================== SCENE 3: HUB (2-0-2-7) ==================== -->
+          <section class="scene scene-hub" data-scene="hub" aria-label="2027 Gifts">
+            <div class="hub-header">
+              <h1 class="hub-title">GIFTS</h1>
+              <p class="hub-subtitle" id="hubSubtitle">nothing new, still you.</p>
+            </div>
+
+            <div class="tile-grid" id="tileGrid" role="list">
+              <button class="gift-tile" data-goto="wrapped" data-gift="wrapped" data-chime="0" type="button" role="listitem">
+                <span class="tile-sheen" aria-hidden="true"></span>
+                <span class="tile-numeral">2</span>
+                <span class="tile-meta">
+                  <span class="tile-roman">I</span>
+                  <span class="tile-label">Wrapped</span>
+                </span>
+                <span class="tile-visited-dot" aria-hidden="true"></span>
+              </button>
+
+              <button class="gift-tile" data-goto="highlights" data-gift="highlights" data-chime="1" type="button" role="listitem">
+                <span class="tile-sheen" aria-hidden="true"></span>
+                <span class="tile-numeral">0</span>
+                <span class="tile-meta">
+                  <span class="tile-roman">II</span>
+                  <span class="tile-label">Highlights</span>
+                </span>
+                <span class="tile-visited-dot" aria-hidden="true"></span>
+              </button>
+
+              <button class="gift-tile" data-goto="bucket" data-gift="bucket" data-chime="2" type="button" role="listitem">
+                <span class="tile-sheen" aria-hidden="true"></span>
+                <span class="tile-numeral">2</span>
+                <span class="tile-meta">
+                  <span class="tile-roman">III</span>
+                  <span class="tile-label">Bucket List</span>
+                </span>
+                <span class="tile-visited-dot" aria-hidden="true"></span>
+              </button>
+
+              <button class="gift-tile" data-goto="letter" data-gift="letter" data-chime="3" type="button" role="listitem">
+                <span class="tile-sheen" aria-hidden="true"></span>
+                <span class="tile-numeral">7</span>
+                <span class="tile-meta">
+                  <span class="tile-roman">IV</span>
+                  <span class="tile-label">The Letter</span>
+                </span>
+                <span class="tile-visited-dot" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <p class="hub-progress" id="hubProgress">Four small keepsakes waiting for you</p>
+          </section>
+
+          <!-- ==================== SCENE 4: WRAPPED ==================== -->
+          <section class="scene scene-wrapped" data-scene="wrapped" aria-label="2026 Wrapped Recap">
+            <div class="chapter-header">
+              <h2 class="chapter-script">Wrapped</h2>
+              <div class="chapter-rule">
+                <span></span>
+                <p id="wrappedSubtitle">A little recap &amp; stats of 2026</p>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="stats-grid" id="wrappedStats">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="soundtrack-panel">
+              <div class="soundtrack-heading">OUR TOP THREE SOUNDTRACK OF 2026</div>
+              <div class="soundtrack-grid" id="soundtrackGrid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SCENE 5: HIGHLIGHTS ==================== -->
+          <section class="scene scene-highlights" data-scene="highlights" aria-label="2026 Photo Highlights">
+            <div class="chapter-header">
+              <h2 class="chapter-script">Highlights</h2>
+              <div class="chapter-rule">
+                <span></span>
+                <p id="highlightsSubtitle">my favorite moments from 2026</p>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="carousel-stage" id="carouselStage">
+              <button class="carousel-nav prev" id="prevSlideBtn" type="button" aria-label="Previous photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <div class="polaroid-deck" id="polaroidDeck">
+                <div class="polaroid-back back-left" aria-hidden="true"></div>
+                <div class="polaroid-back back-right" aria-hidden="true"></div>
+                <figure class="polaroid-frame" id="polaroidFrame">
+                  <div class="polaroid-photo-wrap">
+                    <img id="highlightImg" src="assets/couple/beach_night.jpg" alt="Favorite memory" />
+                    <span class="film-index" id="filmIndex">01 / 05</span>
+                  </div>
+                  <figcaption class="polaroid-caption" id="highlightCaption"></figcaption>
+                </figure>
+              </div>
+
+              <button class="carousel-nav next" id="nextSlideBtn" type="button" aria-label="Next photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Photo slides"></div>
+          </section>
+
+          <!-- ==================== SCENE 6: BUCKET LIST ==================== -->
+          <section class="scene scene-bucket" data-scene="bucket" aria-label="2027 Bucket List">
+            <div class="chapter-header">
+              <h2 class="chapter-script">Bucket list</h2>
+              <div class="chapter-rule">
+                <span></span>
+                <p id="bucketSubtitle">Our shared goals this New Year</p>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="bucket-status-bar">
+              <span id="bucketTally">0 of 10 dreamed</span>
+              <span class="bucket-hint">Tap ✓ to claim or × to pass</span>
+            </div>
+
+            <ul class="bucket-list" id="bucketList">
+              <!-- Populated dynamically -->
+            </ul>
+
+            <form class="bucket-add-form" id="bucketAddForm">
+              <input
+                type="text"
+                id="bucketNewInput"
+                placeholder="Add another wish for 2027…"
+                maxlength="72"
+                autocomplete="off"
+                aria-label="Add a new bucket list goal"
+              />
+              <button type="submit" aria-label="Add wish">Add</button>
+            </form>
+          </section>
+
+          <!-- ==================== SCENE 7: LETTER + VINYL ==================== -->
+          <section class="scene scene-letter" data-scene="letter" aria-label="New Year Love Letter">
+            <div class="chapter-header letter-header">
+              <h2 class="chapter-script" id="letterHeading">Happy New Year, My Love</h2>
+              <p class="letter-prompt">play the song and read the letter</p>
+            </div>
+
+            <!-- Interactive Vinyl Sleeve & Spinning Record -->
+            <div class="vinyl-player" id="vinylPlayer">
+              <div class="vinyl-stage">
+                <div class="vinyl-disc-wrap" aria-hidden="true">
+                  <div class="vinyl-disc" id="vinylDisc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-sheen"></div>
+                    <div class="vinyl-label">
+                      <img id="vinylLabelImg" src="assets/couple/gal_1.jpg" alt="" />
+                      <div class="vinyl-spindle"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vinyl-jacket">
+                  <img id="vinylCoverImg" src="assets/couple/gal_1.jpg" alt="Album cover" />
+                  <div class="vinyl-jacket-overlay"></div>
+                  <button class="vinyl-play-btn" id="vinylPlayBtn" type="button" aria-label="Play song">
+                    <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="7,4 20,12 7,20" />
+                    </svg>
+                    <svg class="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                  </button>
+                  <div class="vinyl-track-meta">
+                    <span class="vinyl-track-title" id="vinylTrackTitle">Say You Won't Let Go</span>
+                    <span class="vinyl-track-artist" id="vinylTrackArtist">James Arthur</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vinyl-controls-bar">
+                <div class="vinyl-eq" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="vinyl-status" id="vinylStatus">Tap sleeve to spin</span>
+                <a class="vinyl-yt-link" id="vinylYtLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open song ↗</a>
+              </div>
+
+              <!-- Optional embedded YouTube player when user attaches a YouTube link -->
+              <div class="yt-embed-shell" id="ytEmbedShell" hidden></div>
+            </div>
+
+            <div class="ornament-rule letter-rule" aria-hidden="true">
+              <span></span><i>✦</i><span></span>
+            </div>
+
+            <div class="letter-prose" id="letterProse">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="letter-signoff">
+              <span class="signoff-closing" id="letterClosing">Always yours,</span>
+              <span class="signoff-name" id="letterSignature">James</span>
+            </div>
+
+            <!-- Gateway into the final 117-language blooming flower experience -->
+            <div class="finale-gateway">
+              <div class="ornament-rule" aria-hidden="true">
+                <span></span><i>✦</i><span></span>
+              </div>
+              <p class="finale-gateway-note">One last thing before 2027 begins</p>
+              <button class="finale-launch-btn" id="openFinaleBtn" type="button">
+                <span class="finale-launch-dot" aria-hidden="true"></span>
+                <span>Open your final surprise</span>
+                <span class="finale-launch-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </article>
+        </div>
+      </div>
+
+      <!-- External Return Seal Button (shown on sub-chapters: Wrapped, Highlights, Bucket, Letter) -->
+      <div class="external-back-wrap" id="externalBackWrap" hidden>
+        <button class="wax-seal-btn is-inverted" id="backToHubBtn" type="button" aria-label="Return to gifts">
+          <span class="wax-seal-ring"></span>
+          <svg class="seal-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.4l2.75 5.95 6.5.8-4.8 4.45 1.25 6.45L12 16.9l-5.7 3.15 1.25-6.45-4.8-4.45 6.5-.8L12 2.4z" />
+          </svg>
+        </button>
+        <span class="seal-hint is-light">Back to gifts</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PERSONALIZE DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="editor-drawer" id="editorDrawer" aria-label="Personalize your 2027 keepsake" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Personalize Keepsake</h3>
+        <p>Customize every word, photo &amp; song — saved locally.</p>
+      </div>
+      <button class="drawer-close" id="closeEditorBtn" type="button" aria-label="Close editor">✕</button>
+    </div>
+
+    <div class="drawer-body" id="editorFormBody">
+      <!-- Intro & Hub -->
+      <fieldset class="editor-group">
+        <legend>Opening &amp; Names</legend>
+        <label>
+          <span>Intro Title</span>
+          <input type="text" id="edIntroTitle" />
+        </label>
+        <label>
+          <span>Intro Note (blank line separates paragraphs)</span>
+          <textarea id="edIntroBody" rows="4"></textarea>
+        </label>
+        <label>
+          <span>Hub Subtitle</span>
+          <input type="text" id="edHubSubtitle" />
+        </label>
+      </fieldset>
+
+      <!-- Wrapped -->
+      <fieldset class="editor-group">
+        <legend>I · Wrapped Stats</legend>
+        <div class="editor-grid-2">
+          <label>
+            <span>Been Together For</span>
+            <input type="text" id="edStatTogether" />
+          </label>
+          <label>
+            <span>Core Memory</span>
+            <input type="text" id="edStatMemory" />
+          </label>
+          <label>
+            <span>Phrase of the Year</span>
+            <input type="text" id="edStatPhrase" />
+          </label>
+          <label>
+            <span>Comfort Show / Film</span>
+            <input type="text" id="edStatShow" />
+          </label>
+        </div>
+        <div class="editor-sublist" id="edSoundtrackList"></div>
+      </fieldset>
+
+      <!-- Highlights -->
+      <fieldset class="editor-group">
+        <legend>II · Photo Highlights</legend>
+        <p class="editor-tip">Upload your own photos from your phone — they are compressed neatly for sharing.</p>
+        <div class="editor-sublist" id="edHighlightsList"></div>
+      </fieldset>
+
+      <!-- Bucket List -->
+      <fieldset class="editor-group">
+        <legend>III · Bucket List</legend>
+        <label>
+          <span>Shared Goals (one per line)</span>
+          <textarea id="edBucketLines" rows="6"></textarea>
+        </label>
+      </fieldset>
+
+      <!-- Letter & Song -->
+      <fieldset class="editor-group">
+        <legend>IV · Song &amp; Love Letter</legend>
+        <div class="editor-grid-2">
+          <label>
+            <span>Song Title</span>
+            <input type="text" id="edSongTitle" />
+          </label>
+          <label>
+            <span>Artist</span>
+            <input type="text" id="edSongArtist" />
+          </label>
+        </div>
+        <label>
+          <span>YouTube Link (optional — plays inside card, otherwise plays gentle piano music box)</span>
+          <input type="url" id="edYoutubeUrl" placeholder="https://www.youtube.com/watch?v=..." />
+        </label>
+        <label>
+          <span>Letter Heading</span>
+          <input type="text" id="edLetterHeading" />
+        </label>
+        <label>
+          <span>Letter Body (blank line separates paragraphs)</span>
+          <textarea id="edLetterBody" rows="7"></textarea>
+        </label>
+        <div class="editor-grid-2">
+          <label>
+            <span>Closing</span>
+            <input type="text" id="edLetterClosing" />
+          </label>
+          <label>
+            <span>Signature</span>
+            <input type="text" id="edLetterSignature" />
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn-secondary" id="resetDataBtn" type="button">Reset</button>
+      <button class="btn-primary" id="exportHtmlBtn" type="button">Export Gift HTML</button>
+    </div>
+  </aside>
+
+  <!-- ==================== FINAL EXPERIENCE: THE 117-LANGUAGE FLOWER ==================== -->
+  <div class="finale-overlay" id="finaleOverlay" hidden role="dialog" aria-modal="true" aria-label="A final blooming flower for you">
+    <div class="finale-top-bar">
+      <button class="finale-pill-btn" id="finaleCloseBtn" type="button">← Back</button>
+      <div class="finale-top-right">
+        <button class="finale-pill-btn" id="finaleMusicBtn" type="button" aria-label="Toggle song">
+          <span class="finale-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="finaleMusicLabel">Play · Say You Won't Let Go</span>
+        </button>
+        <button class="finale-pill-btn" id="finaleReplayBtn" type="button" hidden>Replay</button>
+      </div>
+    </div>
+
+    <!-- Act 1: "I made you a small thing." -->
+    <section class="finale-act finale-act-intro is-active" id="finaleActIntro">
+      <div class="finale-intro-inner">
+        <p class="finale-eyebrow">FOR YOU, LORAINE</p>
+        <h2 class="finale-display">
+          I made you<br /><em>a small thing.</em>
+        </h2>
+        <p class="finale-subcopy">
+          For a long time I wondered how to tell you. In the end, instead of saying it, I built it.
+        </p>
+        <button class="finale-scroll-btn" id="finaleToSeedBtn" type="button">
+          <span>CONTINUE</span>
+          <small>It is waiting for you</small>
+          <span class="finale-chevron" aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <p class="finale-byline">· By James, for Loraine ·</p>
+    </section>
+
+    <!-- Act 2: "Hold this seed." -->
+    <section class="finale-act finale-act-seed" id="finaleActSeed">
+      <div class="finale-seed-prelude">
+        <p class="finale-seed-prose">
+          I gathered them one by one — 4,793 sentences in all. I won't show them to you one at a time. Together, they became a seed.
+        </p>
+        <div class="finale-seed-meta">
+          <span>4,793 SENTENCES</span>
+          <i>·</i>
+          <span>117 LANGUAGES</span>
+          <i>·</i>
+          <span>FOR ONE PERSON</span>
+        </div>
+      </div>
+
+      <h3 class="finale-seed-heading">Hold this seed.</h3>
+
+      <button class="seed-hold-btn" id="seedHoldBtn" type="button" aria-label="Press and hold the seed">
+        <svg class="seed-ring-svg" viewBox="0 0 148 148" aria-hidden="true">
+          <circle class="seed-ring-track" cx="74" cy="74" r="66" />
+          <circle class="seed-ring-progress" id="seedRingProgress" cx="74" cy="74" r="66" />
+        </svg>
+        <span class="seed-orb" id="seedOrb">
+          <span class="seed-core"></span>
+        </span>
+      </button>
+
+      <p class="finale-seed-hint" id="seedHint">Press and hold. Don't let go until something happens.</p>
+      <p class="finale-seed-sign">Yours, always</p>
+    </section>
+
+    <!-- Breath Beat: "Here you go" -->
+    <section class="finale-act finale-act-here" id="finaleActHere" aria-live="polite">
+      <p class="finale-here-text">Here you go</p>
+    </section>
+
+    <!-- Act 3: Blooming 117-Language 3D Flower -->
+    <section class="finale-act finale-act-bloom" id="finaleActBloom">
+      <canvas id="flowerCanvas" class="flower-canvas"></canvas>
+      <div class="bloom-caption" id="bloomCaption">
+        <p class="bloom-caption-note">
+          There are 117 languages in this flower. But the one I mean most is this
+        </p>
+        <h2 class="bloom-caption-love">I love you</h2>
+        <p class="bloom-caption-sub">Happy New Year 2027, My Baby · 50 months &amp; forever</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="flower-finale.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
