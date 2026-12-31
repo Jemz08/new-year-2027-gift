@@ -2334,17 +2334,27 @@ body {
   padding: 0;
 }
 
-.flower-canvas {
+.flower-canvas,
+.flower-fx-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   touch-action: none;
+}
+
+.flower-canvas {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.flower-fx-canvas {
+  z-index: 3;
   cursor: grab;
 }
 
-.flower-canvas:active {
+.flower-fx-canvas:active {
   cursor: grabbing;
 }
 
@@ -2352,8 +2362,8 @@ body {
   position: absolute;
   left: 20px;
   right: 20px;
-  bottom: max(28px, env(safe-area-inset-bottom));
-  z-index: 4;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 5;
   pointer-events: none;
   opacity: 0;
   transform: translateY(14px);
@@ -2363,6 +2373,27 @@ body {
 .bloom-caption.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.watch-again-btn {
+  margin-top: 14px;
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  color: rgba(248, 236, 230, 0.56);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.watch-again-btn:hover {
+  color: #fff;
+  background: rgba(255, 194, 214, 0.12);
 }
 
 .bloom-caption-note {
